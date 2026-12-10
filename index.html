@@ -779,6 +779,7 @@ img.addEventListener('click',()=>{const lb=document.getElementById('lb');if(!lb)
     </div>
   </div>
 </div></section>
+
 <section id="skills">
   <div class="wrap">
     <h2>🛠️ My <em>Toolkit</em></h2>
@@ -870,6 +871,31 @@ img.addEventListener('click',()=>{const lb=document.getElementById('lb');if(!lb)
   </div>
 </section>
 </main>
+<script>
+(()=>{
+const add=[
+["work smater","XL","MICROSOFT LEARN","Work Smarter in Excel with Copilot Chat"],
+["GAI","GAI","MICROSOFT LEARN","Introduction to Generative AI and Agents"],
+["intro to AI concept","AI","MICROSOFT LEARN","Introduction to AI Concepts"],
+["intro to sql","SQL","MICROSOFT LEARN","Introduction to Transact-SQL"],
+["intro to model context","MCP","CLAUDE ACADEMY · ANTHROPIC","Introduction to Model Context Protocol"],
+["cluade code in action","CC","CLAUDE ACADEMY · ANTHROPIC","Claude Code in Action"]
+];
+const track=document.getElementById('track');
+add.forEach(([f,h,iss,t])=>{
+  const a=document.createElement('article');a.className='cc';
+  a.innerHTML='<div class="art"><img class="shot" data-f="'+f+'" alt="Certificate: '+t+'"><span class="pill2">CERTIFICATE</span><span class="cnt"></span><div class="hexa">'+h+'</div></div><div class="cb"><span class="iss">'+iss+'</span><h3>'+t+'</h3><p>Issued Dec 2026</p></div>';
+  track.appendChild(a);
+});
+const n=track.children.length;
+[...track.children].forEach((c,i)=>c.querySelector('.cnt').textContent=(i+1)+' / '+n);
+document.querySelectorAll('.sgrid span').forEach(s=>{if(s.textContent.includes('Certificates'))s.previousElementSibling.textContent=n});
+const m=[...document.querySelectorAll('.scene .ds small')].find(s=>s.textContent==='certificates');
+if(m)m.previousElementSibling.textContent=n;
+const tl=document.querySelector('.tl');
+if(tl)tl.insertAdjacentHTML('beforeend','<li><time>Dec 2026</time><b>Microsoft Learn and Claude Academy courses</b><span>AI Concepts, Generative AI and Agents, T-SQL, Excel with Copilot, MCP, Claude Code in Action</span></li>');
+})();
+</script>
 <div id="lb" hidden><button type="button" aria-label="Close">&times;</button><img alt="Certificate preview"></div>
 
 <div id="cs" hidden><div class="csbox" role="dialog" aria-modal="true" aria-labelledby="cst"><button type="button" class="x" aria-label="Close">&times;</button><div id="csc"></div></div></div>
@@ -1009,6 +1035,54 @@ const g=$('#grid'),step=()=>{const c=g.querySelector('.card:not(.hide)');return 
 $('#pprev').addEventListener('click',()=>g.scrollBy({left:-step(),behavior:'smooth'}));
 $('#pnext').addEventListener('click',()=>g.scrollBy({left:step(),behavior:'smooth'}));
 $$('.filters button').forEach(b=>b.addEventListener('click',()=>g.scrollTo({left:0})));
+})();
+</script>
+    <style>
+/* ===== Characters ===== */
+.chr-wave{position:absolute;right:1.5%;bottom:78px;width:clamp(90px,10vw,150px);z-index:4;cursor:pointer;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));animation:chrFloat 4s ease-in-out infinite alternate;transform-origin:50% 100%}
+.chr-wave:hover{animation:chrWag .6s ease-in-out 2}
+@keyframes chrFloat{to{translate:0 -8px}}
+@keyframes chrWag{25%{rotate:-8deg}75%{rotate:8deg}}
+
+.chr-peek{position:absolute;top:-78px;right:14%;width:110px;height:78px;overflow:hidden;z-index:3;pointer-events:none}
+.chr-peek img{position:absolute;left:0;top:0;width:100%;transform:translateY(100%);transition:transform .9s cubic-bezier(.2,.9,.3,1.2)}
+.chr-peek.up img{transform:translateY(0)}
+
+.cta{position:relative}
+.chr-sit{position:absolute;right:48px;bottom:100%;margin-bottom:-4px;width:110px;z-index:3;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));animation:chrFloat 5s ease-in-out infinite alternate}
+
+/* If she walks backwards, change --face from 1 to -1 */
+.chr-walk{--face:1;position:fixed;left:-90px;bottom:0;width:80px;z-index:60;pointer-events:none;animation:chrWalk 40s linear infinite}
+.chr-walk img{display:block;width:100%;animation:chrBob .5s ease-in-out infinite alternate}
+@keyframes chrBob{to{translate:0 -6px;rotate:3deg}}
+@keyframes chrWalk{
+ 0%{left:-90px;transform:scaleX(var(--face))}
+ 49.9%{left:calc(100vw + 10px);transform:scaleX(var(--face))}
+ 50%{left:calc(100vw + 10px);transform:scaleX(calc(var(--face) * -1))}
+ 99.9%{left:-90px;transform:scaleX(calc(var(--face) * -1))}
+ 100%{left:-90px;transform:scaleX(var(--face))}
+}
+@media(max-width:800px){.chr-wave,.chr-peek{display:none}.chr-walk{width:60px}}
+@media(prefers-reduced-motion:reduce){.chr-wave,.chr-sit,.chr-walk,.chr-walk img{animation:none}.chr-walk{display:none}.chr-peek img{transition:none}}
+</style>
+
+<script>
+(()=>{
+const pic=(src,cls,parent,wrap)=>{
+  const img=new Image();img.src=src;img.alt='';img.draggable=false;
+  const el=wrap||img;if(wrap){wrap.appendChild(img);}
+  el.classList.add(...cls.split(' '));
+  img.onerror=()=>el.remove();
+  parent.appendChild(el);return el;
+};
+
+
+// 3. Sitting on the "Let's build something" card
+const cta=document.querySelector('.cta');
+if(cta)pic('sit.png','chr-sit',cta);
+
+// 4. Walking along the bottom of the screen
+pic('walk.png','chr-walk',document.body,document.createElement('div'));
 })();
 </script>
 </body>
